@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* The site is always light: the `dark:` variant is neutralised and never matches. */
+@custom-variant dark (&:where(.__never-dark__ *));
+
+@theme {
+  --color-lavender: #a98be7;
+  --color-lavender-soft: #efe7ff;
+  --color-lavender-deep: #6a4bc2;
+  --color-gold: #f8cb78;
+  --color-gold-soft: #fff2d6;
+  --color-gold-deep: #9a5414;
+  --color-mint: #8dd9d0;
+  --color-mint-soft: #e3f7f4;
+  --color-mint-deep: #1d7a70;
+  --color-peach: #f9b4af;
+  --color-peach-soft: #ffe9e6;
+  --color-peach-deep: #c2415a;
+  --color-milk: #fff9ef;
+  --color-plum: #33215c;
+  --color-plum-soft: #5d4b87;
+  --color-wa: #0f7a43;
+
+  --font-sans: var(--font-nunito), "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-nunito), "Nunito", system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light only;
+  --header-h: 64px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 72px;
+  }
+}
+
+html {
+  color-scheme: light only;
+  background: var(--color-milk);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-milk);
+  color: var(--color-plum);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  min-width: 320px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* hidden only for a moment while a stored RU choice is applied */
+html[data-lang-pending] body {
+  visibility: hidden;
+}
+
+/* Anchors open strictly below the fixed header */
+section[id],
+[data-anchor] {
+  scroll-margin-top: calc(var(--header-h) + 8px);
+}
+
+::selection {
+  background: var(--color-lavender);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-lavender-deep);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* ─────────────── Decorative animations (CSS only, never removed on scroll) ─────────────── */
+
+@keyframes drift {
+  from { transform: translate3d(-18px, 0, 0); }
+  to { transform: translate3d(18px, 0, 0); }
+}
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r0, -2deg)); }
+  50% { transform: translate3d(0, -8px, 0) rotate(var(--r1, 2deg)); }
+}
+/* balloons: moving in arcs */
+@keyframes arc {
+  0% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  25% { transform: translate3d(5px, -9px, 0) rotate(0deg); }
+  50% { transform: translate3d(10px, -12px, 0) rotate(4deg); }
+  75% { transform: translate3d(5px, -6px, 0) rotate(0deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.82) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(12deg); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes flutter {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.55); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes pop {
+  0% { transform: translateY(14px) scale(0.85, 1.12); }
+  55% { transform: translateY(-4px) scale(1.06, 0.94); }
+  80% { transform: translateY(0) scale(0.98, 1.02); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+/* squash & stretch on hover */
+@keyframes squash {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.12, 0.86) translateY(3px); }
+  55% { transform: scale(0.92, 1.1) translateY(-8px); }
+  80% { transform: scale(1.03, 0.97) translateY(0); }
+  100% { transform: scale(1, 1); }
+}
+
+.anim-drift { animation: drift var(--dur, 26s) ease-in-out var(--delay, 0s) infinite alternate; will-change: transform; }
+.anim-bob { animation: bob var(--dur, 6s) ease-in-out var(--delay, 0s) infinite; will-change: transform; }
+.anim-arc { animation: arc var(--dur, 9s) ease-in-out var(--delay, 0s) infinite; will-change: transform; }
+.anim-twinkle { animation: twinkle var(--dur, 3.2s) ease-in-out var(--delay, 0s) infinite; transform-origin: center; transform-box: fill-box; }
+.anim-sway { animation: sway var(--dur, 5s) ease-in-out var(--delay, 0s) infinite; transform-origin: var(--origin, 50% 100%); transform-box: fill-box; }
+.anim-flutter { animation: flutter var(--dur, 0.9s) ease-in-out var(--delay, 0s) infinite; transform-origin: center; transform-box: fill-box; }
+.anim-spin { animation: spin-slow var(--dur, 40s) linear infinite; transform-origin: center; transform-box: fill-box; }
+
+.hero-letter {
+  display: inline-block;
+  animation: pop 0.6s var(--ease-soft) both;
+  animation-delay: var(--delay, 0s);
+  transform-origin: 50% 100%;
+}
+.hero-letter:hover { animation: squash 0.6s var(--ease-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* text-wrap helpers */
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
