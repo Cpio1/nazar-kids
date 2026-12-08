@@ -4,10 +4,11 @@ import { motion } from "framer-motion";
 import { Phone } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useLang } from "@/i18n/LanguageProvider";
-import { SITE } from "@/lib/site";
+import { heroImage } from "@/data/content";
+import { asset, SITE } from "@/lib/site";
 import { WhatsAppIcon } from "./decor/BrandIcons";
 import { LittleFairy, LittleWizard } from "./decor/Mascots";
-import { Balloon, Butterfly, Castle, Cloud, Moon, Rainbow, Sparkle, Star } from "./decor/Shapes";
+import { Balloon, Butterfly, Cloud, Moon, Rainbow, Sparkle, Star } from "./decor/Shapes";
 import { ButtonLink } from "./ui";
 
 const v = (o: Record<string, string>) => o as CSSProperties;
@@ -27,40 +28,63 @@ const STAT_STYLES = [
   { bg: "#FFE9E6", color: "#C2415A", radius: "2.2rem 1.6rem 1.5rem 2.4rem" },
 ];
 
+const FRAME_RADIUS = "38% 46% 34% 42% / 24% 26% 22% 25%";
+
 function HeroScene() {
+  const { lang } = useLang();
   return (
-    <div aria-hidden className="relative mx-auto aspect-[1.08] w-full max-w-[330px] sm:max-w-[420px] lg:max-w-[520px]">
+    <div className="relative mx-auto aspect-square w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[500px]">
       {/* glowing blob */}
-      <div className="absolute inset-[6%] rounded-[46%_54%_42%_58%/52%_44%_56%_48%] bg-gradient-to-br from-lavender-soft via-[#FFF0F6] to-gold-soft" />
-      <Rainbow className="absolute left-[12%] top-[14%] w-[76%] opacity-90" />
-      <Moon className="anim-bob absolute right-[4%] top-[2%] w-[14%]" style={v({ "--dur": "7s" })} />
-      <Sparkle className="anim-twinkle absolute left-[8%] top-[6%] w-[6%]" fill="#F8CB78" />
-      <Sparkle className="anim-twinkle absolute right-[24%] top-[4%] w-[4%]" fill="#A98BE7" style={v({ "--delay": "1.1s" })} />
-      <Star className="anim-twinkle absolute left-[42%] top-[0%] w-[5%]" fill="#F9B4AF" style={v({ "--delay": ".5s" })} />
-      <Sparkle className="anim-twinkle absolute right-[6%] top-[40%] w-[4.5%]" fill="#8DD9D0" style={v({ "--delay": "1.7s" })} />
+      <div aria-hidden className="absolute inset-[4%] rounded-[46%_54%_42%_58%/52%_44%_56%_48%] bg-gradient-to-br from-lavender-soft via-[#FFF0F6] to-gold-soft" />
+      <Rainbow aria-hidden className="absolute left-[8%] top-[3%] w-[84%] opacity-90" />
 
-      {/* castle on a cloud */}
-      <div className="anim-bob absolute bottom-[10%] left-1/2 w-[46%] -translate-x-1/2" style={v({ "--dur": "8s", "--r0": "0deg", "--r1": "0deg" })}>
-        <Castle className="relative z-10 w-full" />
-        <Cloud className="absolute -bottom-[20%] left-[-20%] z-20 h-auto w-[140%] scale-y-[.55] origin-bottom" />
+      {/* real photo in a fairy-tale organic frame */}
+      <div className="absolute left-1/2 top-[9%] z-10 aspect-[4/5] w-[60%] -translate-x-1/2">
+        <div
+          aria-hidden
+          className="absolute inset-0 translate-x-[5%] translate-y-[3%] rotate-[5deg] bg-gradient-to-br from-[#D9CBF7] to-[#FBC9C4]"
+          style={{ borderRadius: FRAME_RADIUS }}
+        />
+        <div
+          className="relative size-full overflow-hidden border-[5px] border-white bg-lavender-soft shadow-[0_24px_44px_-22px_rgba(51,33,92,.55)] sm:border-[7px]"
+          style={{ borderRadius: FRAME_RADIUS }}
+        >
+          <img
+            src={asset(heroImage.src)}
+            alt={heroImage.alt[lang]}
+            width={723}
+            height={1280}
+            fetchPriority="high"
+            decoding="async"
+            className="size-full object-cover object-[50%_30%]"
+          />
+        </div>
       </div>
 
-      <div className="anim-arc absolute left-[2%] top-[22%] w-[9%]" style={v({ "--dur": "10s" })}>
-        <Balloon fill="#F9B4AF" className="w-full" />
-      </div>
-      <div className="anim-arc absolute left-[11%] top-[30%] w-[7%]" style={v({ "--dur": "12s", "--delay": "-4s" })}>
-        <Balloon fill="#8DD9D0" className="w-full" />
-      </div>
-      <Butterfly className="anim-bob absolute right-[10%] top-[52%] w-[9%]" style={v({ "--dur": "5s" })} />
+      <div aria-hidden>
+        <Moon className="anim-bob absolute right-[3%] top-[2%] z-20 w-[14%]" style={v({ "--dur": "7s" })} />
+        <Sparkle className="anim-twinkle absolute left-[8%] top-[6%] w-[6%]" fill="#F8CB78" />
+        <Sparkle className="anim-twinkle absolute right-[22%] top-[1%] z-20 w-[4%]" fill="#A98BE7" style={v({ "--delay": "1.1s" })} />
+        <Star className="anim-twinkle absolute left-[16%] top-[44%] z-20 w-[5%]" fill="#F9B4AF" style={v({ "--delay": ".5s" })} />
+        <Sparkle className="anim-twinkle absolute right-[6%] top-[40%] z-20 w-[4.5%]" fill="#8DD9D0" style={v({ "--delay": "1.7s" })} />
 
-      {/* mascots */}
-      <div className="anim-bob absolute bottom-[2%] left-[-1%] z-30 w-[27%]" style={v({ "--dur": "4.6s", "--r0": "-3deg", "--r1": "2deg" })}>
-        <LittleWizard className="w-full drop-shadow-[0_10px_12px_rgba(51,33,92,.18)]" />
+        <div className="anim-arc absolute left-[2%] top-[20%] w-[9%]" style={v({ "--dur": "10s" })}>
+          <Balloon fill="#F9B4AF" className="w-full" />
+        </div>
+        <div className="anim-arc absolute left-[9%] top-[29%] w-[7%]" style={v({ "--dur": "12s", "--delay": "-4s" })}>
+          <Balloon fill="#8DD9D0" className="w-full" />
+        </div>
+        <Butterfly className="anim-bob absolute right-[7%] top-[54%] z-20 w-[9%]" style={v({ "--dur": "5s" })} />
+
+        {/* mascots */}
+        <div className="anim-bob absolute bottom-[2%] left-[-1%] z-30 w-[25%]" style={v({ "--dur": "4.6s", "--r0": "-3deg", "--r1": "2deg" })}>
+          <LittleWizard className="w-full drop-shadow-[0_10px_12px_rgba(51,33,92,.18)]" />
+        </div>
+        <div className="anim-bob absolute bottom-[3%] right-[-1%] z-30 w-[27%]" style={v({ "--dur": "5.2s", "--delay": "-1.5s", "--r0": "2deg", "--r1": "-3deg" })}>
+          <LittleFairy className="w-full drop-shadow-[0_10px_12px_rgba(51,33,92,.18)]" />
+        </div>
+        <Cloud className="anim-drift absolute bottom-[-1%] left-[22%] z-20 w-[34%] opacity-95" style={v({ "--dur": "14s" })} />
       </div>
-      <div className="anim-bob absolute bottom-[4%] right-[-1%] z-30 w-[29%]" style={v({ "--dur": "5.2s", "--delay": "-1.5s", "--r0": "2deg", "--r1": "-3deg" })}>
-        <LittleFairy className="w-full drop-shadow-[0_10px_12px_rgba(51,33,92,.18)]" />
-      </div>
-      <Cloud className="anim-drift absolute bottom-[-2%] left-[18%] w-[30%] opacity-90" style={v({ "--dur": "14s" })} />
     </div>
   );
 }

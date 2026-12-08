@@ -22,12 +22,14 @@ npm run typecheck  # проверка TypeScript
 | Документы (PDF, Google Drive, Облако Mail.ru) | `src/data/content.ts` → `documents`, `documentsFolderUrl` |
 
 ### Добавить фотографии
-1. Положите **реальные** фото детского сада в `public/images/gallery/` (например `01.jpg`).
-2. Добавьте в `galleryImages`:
+1. Положите **реальное** фото в `public/images/gallery/` (например `image13.jpeg`) и его уменьшенную копию
+   в `public/images/gallery/thumbs/` (≈680 px по длинной стороне, например `sips -Z 680 -s formatOptions 70 image13.jpeg --out thumbs/image13.jpeg`).
+2. Добавьте в `galleryImages` в `src/data/content.ts`:
    ```ts
-   { src: "/images/gallery/01.jpg", alt: { kk: "Топ бөлмесі", ru: "Групповая комната" } },
+   photo(13, "Топ бөлмесі", "Групповая комната"),
    ```
-Пока список пуст, показываются декоративные заглушки. Фото открываются в lightbox (клавиши ← → Esc, свайпы на телефоне).
+Галерея — горизонтальная карусель (высокие и сдвоенные плитки), фото открываются в lightbox (клавиши ← → Esc, свайпы на телефоне, счётчик).
+Фото главного экрана — `heroImage` (`main-page.jpeg`).
 
 ### Добавить документы
 ```ts
