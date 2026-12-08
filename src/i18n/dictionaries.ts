@@ -110,11 +110,7 @@ const kk = {
   documents: {
     eyebrow: "Ата-аналарға",
     title: "Құжаттар",
-    emptyTitle: "Құжаттар жақында қосылады",
-    emptyText: "Қажетті құжаттарды осы бөлімге кейінірек орналастырамыз. Сұрақтарыңыз болса, WhatsApp арқылы жазыңыз.",
-    open: "Ашу",
-    all: "Барлық құжаттар",
-    types: { pdf: "PDF", drive: "Google Drive", mailru: "Mail.ru бұлты", link: "Сілтеме" },
+    view: "Қарау",
   },
   contacts: {
     eyebrow: "Бізге келіңіз",
@@ -238,11 +234,7 @@ const ru: Dictionary = {
   documents: {
     eyebrow: "Для родителей",
     title: "Документы",
-    emptyTitle: "Документы скоро появятся",
-    emptyText: "Мы добавим необходимые документы в этот раздел позже. Если у вас есть вопросы — напишите нам в WhatsApp.",
-    open: "Открыть",
-    all: "Все документы",
-    types: { pdf: "PDF", drive: "Google Drive", mailru: "Облако Mail.ru", link: "Ссылка" },
+    view: "Посмотреть",
   },
   contacts: {
     eyebrow: "Ждём в гости",

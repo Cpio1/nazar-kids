@@ -41,17 +41,6 @@ export const galleryImages: GalleryImage[] = [
 ];
 
 /* ───────────────────────── DOCUMENTS ─────────────────────────
- * Supported: a PDF placed in public/documents/, a Google Drive link,
- * a Mail.ru Cloud link or any other public link.
- *   { title: { kk: "...", ru: "..." }, url: "/documents/license.pdf", type: "pdf" },
- *   { title: { kk: "...", ru: "..." }, url: "https://drive.google.com/...", type: "drive" },
- *   { title: { kk: "...", ru: "..." }, url: "https://cloud.mail.ru/public/...", type: "mailru" },
- * documentsFolderUrl — optional link to a whole folder (Google Drive / Mail.ru Cloud).
- * While both are empty, a "documents will be added later" message is shown.
+ * Public cloud folder with the kindergarten documents (opened by the «Қарау / Посмотреть» button).
  */
-export type DocumentType = "pdf" | "drive" | "mailru" | "link";
-export type DocumentItem = { title: Localized; url: string; type: DocumentType };
-
-export const documents: DocumentItem[] = [];
-
-export const documentsFolderUrl = "";
+export const documentsFolderUrl = "https://cloud.mail.ru/public/gDeK/okSEQyopF";

@@ -19,7 +19,7 @@ npm run typecheck  # проверка TypeScript
 | Все тексты KZ / RU | `src/i18n/dictionaries.ts` |
 | Телефон, WhatsApp, Instagram, 2ГИС, режим работы | `src/lib/site.ts` |
 | Фотографии галереи | `src/data/content.ts` → `galleryImages` + файлы в `public/images/gallery/` |
-| Документы (PDF, Google Drive, Облако Mail.ru) | `src/data/content.ts` → `documents`, `documentsFolderUrl` |
+| Документы (ссылка на облачную папку) | `src/data/content.ts` → `documentsFolderUrl` |
 
 ### Добавить фотографии
 1. Положите **реальное** фото в `public/images/gallery/` (например `image13.jpeg`) и его уменьшенную копию
@@ -31,16 +31,9 @@ npm run typecheck  # проверка TypeScript
 Галерея — горизонтальная карусель (высокие и сдвоенные плитки), фото открываются в lightbox (клавиши ← → Esc, свайпы на телефоне, счётчик).
 Фото главного экрана — `heroImage` (`main-page.jpeg`).
 
-### Добавить документы
-```ts
-export const documents = [
-  { title: { kk: "Лицензия", ru: "Лицензия" }, url: "/documents/license.pdf", type: "pdf" },      // файл в public/documents/
-  { title: { kk: "...", ru: "..." }, url: "https://drive.google.com/...", type: "drive" },
-  { title: { kk: "...", ru: "..." }, url: "https://cloud.mail.ru/public/...", type: "mailru" },
-];
-export const documentsFolderUrl = ""; // ссылка на целую папку (необязательно)
-```
-Пока ничего не указано, показывается сообщение «Документы скоро появятся».
+### Документы
+Кнопка «Қарау / Посмотреть» открывает облачную папку (в новой вкладке). Ссылка — `documentsFolderUrl` в `src/data/content.ts`;
+чтобы обновить документы, достаточно менять файлы в самой папке Облака Mail.ru.
 
 ### Ссылка 2ГИС
 Сейчас используется поиск по адресу. Когда появится точная ссылка на организацию — замените `twoGis` в `src/lib/site.ts`.
