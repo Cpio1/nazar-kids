@@ -30,11 +30,21 @@ jobs:
 
       - run: npm ci
 
-      # base_path is "/<repo>" for https://<user>.github.io/<repo>/
-      # and empty when a custom domain is configured for Pages.
+      # The site is served from the root of the custom domain nazarkids.edu.kz,
+      # so basePath must be empty (no "/nazar-kids" prefix for CSS/JS/images).
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_BASE_PATH: ""
+
+      - name: Verify static export
+        run: |
+          test -d out/_next/static
+          test -f out/.nojekyll
+          test -f out/CNAME
+          if grep -rl '/nazar-kids/' out --include='*.html'; then
+            echo "Found /nazar-kids/ prefix in generated HTML" >&2
+            exit 1
+          fi
 
       - uses: actions/upload-pages-artifact@v3
         with:

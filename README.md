@@ -43,8 +43,8 @@ npm run typecheck  # проверка TypeScript
 ### GitHub Pages
 1. Загрузите проект в репозиторий GitHub (ветка `main`).
 2. Settings → Pages → Source: **GitHub Actions**.
-3. Workflow `.github/workflows/deploy.yml` сам соберёт сайт. Подпапка (`/имя-репозитория`) определяется автоматически;
-   при подключении собственного домена basePath становится пустым.
+3. Workflow `.github/workflows/deploy.yml` сам соберёт сайт для собственного домена `nazarkids.edu.kz`
+   (пустой basePath; домен задан в `public/CNAME`).
 
 Ручная сборка под подпапку: `NEXT_PUBLIC_BASE_PATH=/имя-репозитория npm run build`.
 
